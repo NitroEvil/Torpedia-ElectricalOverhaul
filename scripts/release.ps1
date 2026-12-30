@@ -1,8 +1,8 @@
 <#
 .SYNOPSIS
 Builds the mod and packages it as dist/electrical-overhaul-<version>.zip, holding one folder to extract into the
-game's Mods folder. The DLL and its XML doc file are
-copied to dist/ for modders. With -Publish it also creates the GitHub release for that version.
+game's Mods folder. The DLL and its XML doc file are packaged as dist/electrical-overhaul-modders-<version>.zip
+for modders. With -Publish it also creates the GitHub release for that version.
 
 The build needs the game's assemblies in refs/, so this runs on a machine with the game installed and cannot
 run on a hosted build server.
@@ -51,8 +51,8 @@ Copy-Item mod/* $stage -Recurse
 Copy-Item LICENSE, README.md $stage
 Compress-Archive -Path $stage -DestinationPath $assets[0]
 $library = 'src/TorpediaElectricalOverhaul/bin/Release/net10.0/TorpediaElectricalOverhaul'
-Copy-Item "$library.dll", "$library.xml" dist
-$assets += 'dist/TorpediaElectricalOverhaul.dll', 'dist/TorpediaElectricalOverhaul.xml'
+$assets += "dist/electrical-overhaul-modders-$release.zip"
+Compress-Archive -Path "$library.dll", "$library.xml" -DestinationPath $assets[1]
 Write-Host "Packaged $($assets -join ', ')"
 
 if ($Publish) {

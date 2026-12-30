@@ -41,8 +41,14 @@ alone, the game cannot load this mod.
 
 ## For modders
 
-Take `TorpediaElectricalOverhaul.dll` and `TorpediaElectricalOverhaul.xml` from a release, put
-both in your `refs\` folder and reference the DLL:
+Download `electrical-overhaul-modders-<version>.zip` from a release and extract both files into your
+`refs\` folder:
+
+- `TorpediaElectricalOverhaul.dll` is the assembly your mod compiles against.
+- `TorpediaElectricalOverhaul.xml` holds its documentation comments. Next to the DLL, it lets your IDE show
+  them in IntelliSense. Your mod builds without it.
+
+Reference the DLL:
 
 ```xml
 <Reference Include="TorpediaElectricalOverhaul" HintPath="refs\TorpediaElectricalOverhaul.dll" Private="false" />
